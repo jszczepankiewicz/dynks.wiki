@@ -1,0 +1,1 @@
+Dynks has built-in performance audit functionality on each request of type `GET` going through caching filter. In order to be enabled logging level should be equal to `DEBUG` on logger `dynks.http.CachingFilter`. For each request of specified type there will be one log entry with performance analysis gone through 
