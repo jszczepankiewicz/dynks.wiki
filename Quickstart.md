@@ -36,7 +36,7 @@ Please observe that above mapping in filter does NOT automatically make all call
 ### Configure caching filter
 Now we should have dependencies added and servlet filter activated. Next step is to specify connection pool to Redis server and configure caching regions. Dynks is using [Typesafe Config](https://github.com/typesafehub/config) library to load configuration.
 
-Example configuration to be put under `[warfile]/WEB-INF/classes/dynks.conf`:
+Example configuration to be put under `[your_war_file]/WEB-INF/classes/dynks.conf`:
 
 ```
 dynks{  
@@ -62,9 +62,8 @@ dynks{
 ```
 Please observe that namespace xyz will be used when storing to redis. You should change that to something meaningful in your project to separate cache entries put in redis by servlet filter from other entries.
 Additionally the following configuration is used:
-* all GET requests to `/myapp/api/v1/bestsellers/{D}` where `{D}` denotes non empty numeric value ([0-9]) will be cached, attached to _bestsellers_ region and will be cached for no more than 30 minutes (or shorter if the region will be invalidated)
-* all GET requests to `/myapp/api/v1/authors/{S}` where `{S}` denotes non empty string value ([a-Z]) will be cached, attached to _authors_ region and will be cached till application shutdown or invalidation of region
+* all GET requests to `/myapp/api/v1/bestsellers/{D}` where `{D}` denotes non empty numeric value (`[0-9]`) will be cached, attached to _bestsellers_ region and will be cached for no more than 30 minutes (or shorter if the region will be invalidated)
+* all GET requests to `/myapp/api/v1/authors/{S}` where `{S}` denotes non empty string value (`[a-Z]`) will be cached, attached to _authors_ region and will be cached till application shutdown or invalidation of region
 
 ### (Optionally) enable debug logger
-It may be usefull to enable logger that will help you understand what was the behaviour of caching filter in context of certain http request. Dynks is using [Simple Logging Facade for Java (SLF4J)](http://www.slf4j.org/). To enable debug logging for caching filter in context of http request you should enable below logger to level _DEBUG_.
-dynks.http.CachingFilter
+It may be usefull to enable logger that will help you understand what was the behaviour of caching filter in context of certain http request. Dynks is using [Simple Logging Facade for Java (SLF4J)](http://www.slf4j.org/). To enable debug logging for caching filter in context of http request you should enable `DEBUG` level on whole project or only on logger: `dynks.http.CachingFilter`
