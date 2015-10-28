@@ -36,4 +36,4 @@ It may happen that the user will access for the first time specified content but
 
 `11:01:49.676 [1515258143@qtp-64446617-2] DEBUG d.h.CachingFilter - f:212 a:403 µs|/integration-tests/api/v1/bestsellers/123568|new-or-changed|`
 
-Same as above example:
+
