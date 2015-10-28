@@ -66,4 +66,4 @@ Additionally the following configuration is used:
 * all GET requests to `/myapp/api/v1/authors/{S}` where `{S}` denotes non empty string value (`[a-Z]`) will be cached, attached to _authors_ region and will be cached till application shutdown or invalidation of region
 
 ### (Optionally) enable debug logger
-It may be usefull to enable logger that will help you understand what was the behaviour of caching filter in context of certain http request. Dynks is using [Simple Logging Facade for Java (SLF4J)](http://www.slf4j.org/). To enable debug logging for caching filter in context of http request you should enable `DEBUG` level on whole project or only on logger: `dynks.http.CachingFilter`
+Please go to [Performance audit](https://github.com/jszczepankiewicz/dynks/wiki/Performance-audit) if you want to have insight into how each request is handled by caching filter.
