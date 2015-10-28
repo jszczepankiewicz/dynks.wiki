@@ -1,4 +1,4 @@
-Dynks has built-in performance audit functionality on each request of type `GET` going through caching filter. In order to be enabled logging level should be equal to `DEBUG` on logger `dynks.http.CachingFilter`. For each request of specified type there will be one log entry with performance analysis gone through. Example entry:
+It may be usefull to enable logger that will help you understand what was the behaviour of caching filter in context of certain http request. Dynks is using [Simple Logging Facade for Java (SLF4J)](http://www.slf4j.org/). Caching filter has built-in performance audit functionality on each request of type `GET` going through caching filter. In order to be enabled logging level should be equal to `DEBUG` on logger `dynks.http.CachingFilter`. For each request of specified type there will be one log entry with performance analysis gone through. Example entry:
 
 `22:16:01.082 [2135143557@qtp-1916469840-4] DEBUG d.h.CachingFilter - f:1031 g:1748 u:975 a:4972 µs|/integration-tests/api/v1/bestsellers/1233|upsert|99|1445980561080--534437656|upsert|`
 
