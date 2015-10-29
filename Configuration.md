@@ -1,9 +1,9 @@
 Configuration is read from `dynks.conf` file using [Typesafe Config library](https://github.com/typesafehub/config). File should be put put under `[your_war_file]/WEB-INF/classes/dynks.conf`. You can see example file in [Quickstart](https://github.com/jszczepankiewicz/dynks/wiki/Quickstart) section. Below detailed attributes:
 
-| Path          | Required | Default | Description             |
-|---------------|----------|---------|-------------------------|
-| dynks.storage | no       | REDIS   | Reserved for future use |
-|               |          |         |                         |
-|               |          |         |                         |
+| Path                            | Required | Default   | Description                                                                                                                                                                                                                                             |
+|---------------------------------|----------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| dynks.storage                   | no       | REDIS     | Reserved for future use.                                                                                                                                                                                                                                |
+| dynks.namespace                 | yes      | [not set] | Namespace is used to create logical entity so that entries created by application will not conflict with another application even if key are same. It is recommended to keep the namespace short as it is used as prefix for key of all cached entries. |
+| dynks.ignoreNoRegionsConfigured | no       | false     | If set to true dynks will not                                                                                                                                                                                                                           |
 
 
