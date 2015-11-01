@@ -65,5 +65,7 @@ Additionally the following configuration is used:
 * all GET requests to `/myapp/api/v1/bestsellers/{D}` where `{D}` denotes non empty numeric value (`[0-9]`) will be cached, attached to _bestsellers_ region and will be cached for no more than 30 minutes (or shorter if the region will be invalidated)
 * all GET requests to `/myapp/api/v1/authors/{S}` where `{S}` denotes non empty string value (`[a-Z]`) will be cached, attached to _authors_ region and will be cached till application shutdown or invalidation of region
 
+You can find more information about URI matching in [URI matching](https://github.com/jszczepankiewicz/dynks/wiki/URI-matching)
+
 ### (Optionally) enable debug logger
 Please go to [Performance audit](https://github.com/jszczepankiewicz/dynks/wiki/Performance-audit) if you want to have insight into how each request is handled by caching filter.
