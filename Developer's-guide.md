@@ -8,12 +8,12 @@ Test requirements are mostly because of integration testing.
 * free socket port 9080 (integration testing - control port for jetty)
 * redis server running on localhost on default port
 
-### Running tests (unit + integration)
+#### Running tests (unit + integration)
 ```
 gradle test
 ```
 
-### Running code coverage analysis
+#### Running code coverage analysis
 ```
 gradle test jacocoTestReport
 ```
