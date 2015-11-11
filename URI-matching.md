@@ -5,7 +5,7 @@ Essential element request processing by cache filter is declared region matching
 * jvm regexp matching is relatively slow
 * every time matching is done jvm allocates relatively big amount of heap-memory (contributing to gc overhead)
 
-Example: assuming we want to match URI in form: `/api/v1/bestsellers/{D}` where D represents integer number. For 10000000 repetitions average matching using simplified method (dynks built-in) is 64ns whereas using jvm regexp (`java.util.regex.Pattern`) with pre-compiled Pattern - 511 ns. This is almost 10 times slower (measured on JDK8 & i7-4790k). Additionally using dynks matching does not allocate heap (including TLAB). Everything is handled using ultra lightweight stack allocation. 
+Example: assuming we want to match URI in form: `/api/v1/bestsellers/{D}` where D represents integer number. For 10000000 repetitions average matching using simplified method (dynks built-in) is 64ns whereas using jvm regexp (`java.util.regex.Pattern`) with pre-compiled Pattern - 511 ns. This is almost 10 times slower (measured on JDK8 & [Intel i7-4790k](http://www.cpu-world.com/CPUs/Core_i7/Intel-Core%20i7-4790K.html)). Additionally using dynks matching does not allocate heap (including TLAB). Everything is handled using ultra lightweight stack allocation. 
 
 ### Supported parameters of matching
 Currently built-in dynks matcher (`dynks.URIMatcher`) supports only two substitutions:
